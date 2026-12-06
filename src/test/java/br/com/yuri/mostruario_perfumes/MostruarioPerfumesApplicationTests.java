@@ -1,0 +1,13 @@
+package br.com.yuri.mostruario_perfumes;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class MostruarioPerfumesApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}
