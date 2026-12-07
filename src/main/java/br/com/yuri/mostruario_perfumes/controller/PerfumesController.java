@@ -34,4 +34,18 @@ public class PerfumesController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<Perfumes> update(@PathVariable Long id, @RequestBody Perfumes p) {
+        return perfumesRepository.findById(id)
+                .map(perfumes -> {
+                    perfumes.setNome(p.getNome());
+                    perfumes.setMarca(p.getMarca());
+                    perfumes.setPreco(p.getPreco());
+                    perfumes.setDescricao(p.getDescricao());
+                    perfumes.setDisponivel(p.isDisponivel());
+                    perfumesRepository.save(perfumes);
+                    return ResponseEntity.ok().body(perfumes);
+                })
+                .orElse(ResponseEntity.notFound().build());
+    }
 }
