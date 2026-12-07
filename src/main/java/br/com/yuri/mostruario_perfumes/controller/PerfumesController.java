@@ -48,4 +48,14 @@ public class PerfumesController {
                 })
                 .orElse(ResponseEntity.notFound().build());
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        if (!perfumesRepository.existsById(id)) {
+            return ResponseEntity.notFound().build();
+        }
+
+        perfumesRepository.deleteById(id);
+        return ResponseEntity.noContent().build();
+    }
 }
