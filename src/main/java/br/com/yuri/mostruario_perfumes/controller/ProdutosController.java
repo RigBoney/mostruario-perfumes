@@ -1,5 +1,6 @@
 package br.com.yuri.mostruario_perfumes.controller;
 
+import br.com.yuri.mostruario_perfumes.model.Categoria;
 import br.com.yuri.mostruario_perfumes.model.Produtos;
 import br.com.yuri.mostruario_perfumes.repository.ProdutosRepository;
 import jakarta.validation.Valid;
@@ -19,8 +20,12 @@ public class ProdutosController {
     }
 
     @GetMapping
-    public List<Produtos> findAll() {
-        return produtosRepository.findAll();
+    public List<Produtos> findAll(@RequestParam(required = false)Categoria categoria) {
+        if (categoria != null) {
+            return produtosRepository.findByCategoria(categoria);
+        } else {
+            return produtosRepository.findAll();
+        }
     }
 
     @PostMapping
