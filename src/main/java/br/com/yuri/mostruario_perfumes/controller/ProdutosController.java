@@ -2,6 +2,7 @@ package br.com.yuri.mostruario_perfumes.controller;
 
 import br.com.yuri.mostruario_perfumes.model.Produtos;
 import br.com.yuri.mostruario_perfumes.repository.ProdutosRepository;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,7 +24,7 @@ public class ProdutosController {
     }
 
     @PostMapping
-    public Produtos save(@RequestBody Produtos produtos) {
+    public Produtos save(@Valid @RequestBody Produtos produtos) {
         return produtosRepository.save(produtos);
     }
 
@@ -35,7 +36,7 @@ public class ProdutosController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Produtos> update(@PathVariable Long id, @RequestBody Produtos p) {
+    public ResponseEntity<Produtos> update(@PathVariable Long id, @Valid @RequestBody Produtos p) {
         return produtosRepository.findById(id)
                 .map(produtos -> {
                     produtos.setNome(p.getNome());

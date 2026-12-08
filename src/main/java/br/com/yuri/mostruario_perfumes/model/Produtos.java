@@ -3,6 +3,9 @@ package br.com.yuri.mostruario_perfumes.model;
 import java.math.BigDecimal;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 @Entity
 public class Produtos {
@@ -11,12 +14,18 @@ public class Produtos {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @NotBlank
     private String nome;
+    @NotBlank
     private String marca;
+    @NotNull
+    @Positive
     private BigDecimal preco;
+    @NotBlank
     private String descricao;
     private boolean disponivel;
     @Enumerated(EnumType.STRING)
+    @NotNull
     private Categoria categoria;
 
     public Long getId() {
