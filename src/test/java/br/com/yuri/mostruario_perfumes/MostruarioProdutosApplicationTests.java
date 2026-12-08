@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class MostruarioPerfumesApplicationTests {
+class MostruarioProdutosApplicationTests {
 
 	@Test
 	void contextLoads() {

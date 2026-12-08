@@ -1,0 +1,62 @@
+package br.com.yuri.mostruario_perfumes.controller;
+
+import br.com.yuri.mostruario_perfumes.model.Produtos;
+import br.com.yuri.mostruario_perfumes.repository.ProdutosRepository;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/produtos")
+public class ProdutosController {
+
+    private final ProdutosRepository produtosRepository;
+
+    public ProdutosController(ProdutosRepository produtosRepository) {
+        this.produtosRepository = produtosRepository;
+    }
+
+    @GetMapping
+    public List<Produtos> findAll() {
+        return produtosRepository.findAll();
+    }
+
+    @PostMapping
+    public Produtos save(@RequestBody Produtos produtos) {
+        return produtosRepository.save(produtos);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Produtos> findById(@PathVariable Long id) {
+        return produtosRepository.findById(id)
+                .map(produtos -> ResponseEntity.ok().body(produtos))
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Produtos> update(@PathVariable Long id, @RequestBody Produtos p) {
+        return produtosRepository.findById(id)
+                .map(produtos -> {
+                    produtos.setNome(p.getNome());
+                    produtos.setMarca(p.getMarca());
+                    produtos.setPreco(p.getPreco());
+                    produtos.setDescricao(p.getDescricao());
+                    produtos.setDisponivel(p.isDisponivel());
+                    produtos.setCategoria(p.getCategoria());
+                    produtosRepository.save(produtos);
+                    return ResponseEntity.ok().body(produtos);
+                })
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        if (!produtosRepository.existsById(id)) {
+            return ResponseEntity.notFound().build();
+        }
+
+        produtosRepository.deleteById(id);
+        return ResponseEntity.noContent().build();
+    }
+}

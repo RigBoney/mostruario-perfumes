@@ -2,13 +2,10 @@ package br.com.yuri.mostruario_perfumes.model;
 
 import java.math.BigDecimal;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
-public class Perfumes {
+public class Produtos {
 
 
     @Id
@@ -19,6 +16,8 @@ public class Perfumes {
     private BigDecimal preco;
     private String descricao;
     private boolean disponivel;
+    @Enumerated(EnumType.STRING)
+    private Categoria categoria;
 
     public Long getId() {
         return id;
@@ -68,10 +67,18 @@ public class Perfumes {
         this.disponivel = disponivel;
     }
 
-    public Perfumes() {
+    public Produtos() {
     }
 
-    public Perfumes(String nome, String marca, BigDecimal preco, String descricao, boolean disponivel) {
+    public Categoria getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(Categoria categoria) {
+        this.categoria = categoria;
+    }
+
+    public Produtos(String nome, String marca, BigDecimal preco, String descricao, boolean disponivel) {
         this.nome = nome;
         this.marca = marca;
         this.preco = preco;

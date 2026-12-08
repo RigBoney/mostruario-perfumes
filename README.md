@@ -1,6 +1,6 @@
 # Mostruário de Perfumes
 
-API REST para o mostruário de perfumes de uma barbearia. A ideia é que o barbeiro cadastre e atualize os perfumes à venda, e os clientes consultem a vitrine pelo celular.
+API REST para o mostruário de produtos de uma barbearia. A ideia é que o barbeiro cadastre e atualize os produtos à venda, e os clientes consultem a vitrine pelo celular.
 
 > Projeto em desenvolvimento.
 
