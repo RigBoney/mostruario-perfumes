@@ -20,9 +20,14 @@ public class ProdutosController {
     }
 
     @GetMapping
-    public List<Produtos> findAll(@RequestParam(required = false)Categoria categoria) {
-        if (categoria != null) {
+    public List<Produtos> findAll(@RequestParam(required = false) Categoria categoria,
+                                  @RequestParam(required = false) String nome) {
+        if (categoria != null && nome != null) {
+            return produtosRepository.findByCategoriaAndNomeContainingIgnoreCase(categoria, nome);
+        } else if (categoria != null) {
             return produtosRepository.findByCategoria(categoria);
+        } else if (nome != null) {
+            return produtosRepository.findByNomeContainingIgnoreCase(nome);
         } else {
             return produtosRepository.findAll();
         }
