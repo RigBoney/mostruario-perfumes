@@ -1,4 +1,4 @@
-package br.com.yuri.mostruario_perfumes;
+package br.com.mostruario.mostruario_perfumes;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

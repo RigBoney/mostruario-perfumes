@@ -1,8 +1,8 @@
-package br.com.yuri.mostruario_perfumes.controller;
+package br.com.mostruario.mostruario_perfumes.controller;
 
-import br.com.yuri.mostruario_perfumes.model.Categoria;
-import br.com.yuri.mostruario_perfumes.model.Produtos;
-import br.com.yuri.mostruario_perfumes.repository.ProdutosRepository;
+import br.com.mostruario.mostruario_perfumes.model.enums.Categoria;
+import br.com.mostruario.mostruario_perfumes.model.Produtos;
+import br.com.mostruario.mostruario_perfumes.repository.ProdutosRepository;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

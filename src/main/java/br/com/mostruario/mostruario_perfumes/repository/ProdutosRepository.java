@@ -1,9 +1,8 @@
-package br.com.yuri.mostruario_perfumes.repository;
+package br.com.mostruario.mostruario_perfumes.repository;
 
-import br.com.yuri.mostruario_perfumes.model.Categoria;
-import br.com.yuri.mostruario_perfumes.model.Produtos;
+import br.com.mostruario.mostruario_perfumes.model.enums.Categoria;
+import br.com.mostruario.mostruario_perfumes.model.Produtos;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.repository.query.parser.Part;
 
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package br.com.yuri.mostruario_perfumes.model;
+package br.com.mostruario.mostruario_perfumes.model.enums;
 
 public enum Categoria {
 

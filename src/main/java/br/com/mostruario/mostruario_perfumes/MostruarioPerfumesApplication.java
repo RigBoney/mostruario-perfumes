@@ -1,4 +1,4 @@
-package br.com.yuri.mostruario_perfumes;
+package br.com.mostruario.mostruario_perfumes;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -8,6 +8,8 @@ public class MostruarioPerfumesApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(MostruarioPerfumesApplication.class, args);
+
+
 	}
 
 }
